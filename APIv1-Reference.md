@@ -1,0 +1,1 @@
+Documentation for the soon-to-be APIv1. This is the internal/private API so the only authentication method supported is cookie-based Rails sessions.
