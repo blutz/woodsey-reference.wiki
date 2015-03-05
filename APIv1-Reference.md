@@ -40,6 +40,14 @@ Return
 * 200 OK: User account created. (This does *not* log the user in; call /user/login for that)
 * 400 Bad Request: Something was wrong with the fields submitted and the account was *not* created.
 
+### GET /user/valid-email
+Parameters:
+* csrf_token
+* username
+
+Return
+* 200 OK: Returns a JSON like: `{status: 'ok', valid: true}`
+
 ### GET /session/verify-access-token
 Parameters:
 * csrf_token
