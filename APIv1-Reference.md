@@ -18,7 +18,7 @@ _(asterisk denotes optional parameter)_
 
 ## Non-Authenticated
 
-### POST /login
+### POST /user/login
 Parameters:
 * csrf_token
 * username
@@ -29,7 +29,18 @@ Return:
 * 400 Bad Request: User is already logged in.
 * 401 Unauthorized: Username/password don't match.
 
-### GET /verify-access-token
+### GET /user/register
+Parameters:
+* csrf_token
+* email
+* password
+* camp_name
+
+Return
+* 200 OK: User account created. (This does *not* log the user in; call /user/login for that)
+* 400 Bad Request: Something was wrong with the fields submitted and the account was *not* created.
+
+### GET /session/verify-access-token
 Parameters:
 * csrf_token
 * access_code
@@ -37,7 +48,6 @@ Parameters:
 Return:
 * 200 OK: Access code is valid. Returns a JSON like `{status: 'ok', session_name: 'Session 6, 2015: Health & Fitness'}`
 * 404 Not Found: Access code is missing or invalid
-
 
 ## Authenticated
 ### POST /logout
