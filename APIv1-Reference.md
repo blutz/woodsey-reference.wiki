@@ -42,7 +42,6 @@ Return
 
 ### GET /user/valid-email
 Parameters:
-* csrf_token
 * username
 
 Return
@@ -50,7 +49,6 @@ Return
 
 ### GET /session/verify-access-token
 Parameters:
-* csrf_token
 * access_code
 
 Return:
@@ -58,9 +56,25 @@ Return:
 * 404 Not Found: Access code is missing or invalid
 
 ## Authenticated
+All of the below will return 403 Forbidden if accessed while not logged in.
+
 ### POST /logout
 Parameters:
 * csrf_token
+
+### GET /user/[user_id]
+If permissions allow, `email` will also be returned in the JSON.
+
+Return:
+* 200 OK: Returns user information: `{status: 'ok', user: {user_id: 1, camp_name: "Donner", sessions: [}}`
+* 404 Not Found: No user exists with the specified user_id
+
+### GET /user
+Responds the same as `/user/[user_id]` but assumes user_id is that of the logged-in user. This includes the `email` key.
+
+### GET /session/[session_id]/users
+Return:
+* 200 OK: Returns a JSON array of users (user object returned is the same as in GET /user/[user_id]): `{status: 'ok', users: [{...}]}`
 
 Return:
 * 200 OK: User logged out.
