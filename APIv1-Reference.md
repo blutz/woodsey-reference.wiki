@@ -29,7 +29,7 @@ Return:
 * 400 Bad Request: User is already logged in.
 * 401 Unauthorized: Username/password don't match.
 
-### GET /user/register
+### GET /user/new
 Parameters:
 * csrf_token
 * email
