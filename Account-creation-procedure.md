@@ -28,3 +28,7 @@ Anyone who has registered once can join a new session by selecting it from a lis
 ### Registration link
 
 The same link that first-time users can click will give old woodseys a prompt to add them to the session.
+
+## Higher-permission accounts
+
+Higher-permission accounts can be created manually by an admin or by having an admin upgrade an existing user account.
