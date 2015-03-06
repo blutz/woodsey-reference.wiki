@@ -92,6 +92,27 @@ Return:
 {status: 'ok', co_group: {co_group_id: 3, co_group_users: [{user_id: 1, name: 'Blitzen'}, {user_id: 2, name: 'Donner'}]}, session: {...}
 ```
 
+### POST /co-group
+Parameters:
+* user_ids (an array of at least length 1)
+* session_id
+
+Return:
+* 200 OK: Returns the same as GET /co-group/[co_group_id]
+* 400 Bad Request: Something was wrong (e.g. user or session not found, at least one user is already in a session, etc.)
+* 403 Forbidden: Besides the standard cases, it will return this if you are trying to create a co group without the current user in it or for a session that the current user is not a part of. (This can be expanded later to let LSHIP make co groups in the app.)
+
+### PUT /co-group/[co_group_id]
+Parameters:
+* csrf_token
+* session_id
+* user_ids (An array; this is the *complete* list and will replace current users.)
+
+Return:
+* 200 OK: Request succeeded
+* 400 Bad Request: Something went wrong (same restrictions as POST /co-group)
+* 403 Forbidden: Same restrictions as POST /co-group
+
 ### GET /program/[program_id]
 Return:
 * 200 OK: Returns a JSON of the information about the program (where the rest of the attributes are filled in based on the database fields of the program and comments are):
@@ -100,3 +121,48 @@ Return:
 ```
 {status: 'ok', program: {program_id: 3, co_group_id: 5, ...}}, comments: {[{user_id: 2, created_at: '10/06/1992 10:03 AM', updated_at: '10/06/1992 11:04 AM'}, {...}]}`
 ```
+
+### POST /program
+Parameters:
+* csrf_token
+* Program information (status, title, outcome, and indicators)
+* Program steps information array `program_steps` with step information (order, duration, description, materials, notes)
+
+Return:
+* 200 OK: Program successfully created. Returns the program ID: `{status: 'ok', 'program_id': 5}`
+* 400 Bad Request: At least one of the fields was missing or invalid. Returns standard error in the format: `{status: 'error', program_messages: [...], program_steps_messages: [...]}`
+
+### PUT /program/[program_id]
+Parameters:
+* csrf_token
+* Program information (from above)
+
+Return:
+* 200 OK: Put succeeded
+* 400 Bad Request: Something was wrong with the input
+
+### POST /program/[program_id]/steps
+Parameters:
+* csrf_token
+* Program step information
+
+Return:
+* 200 OK: Post succeeded. Returns the program_step_id.
+* 400 Bad Request: Something was wrong
+
+### PUT /program/[program_id]/steps
+Parameters:
+* csrf_token
+* Program step information as object or array, including program_step_id
+
+Return:
+* 200 OK: Put succeeded.
+* 400 Bad Request: Something was wrong
+
+### DELETE /program/[program_id]/steps/[step_id]
+Parameters:
+* csrf_token
+
+Return:
+* 200 OK: Deleted program step
+* 404 Not Found: program_id or step_id not found
