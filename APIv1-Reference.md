@@ -68,7 +68,7 @@ If permissions allow, `email` will also be returned in the JSON. If user_id is o
 Return:
 * 200 OK: Returns user information: 
 ```
-{status: 'ok', user: {user_id: 1, camp_name: "Donner", sessions: [{session_id: 2, session_name: "Session 6", cogroup_id: 3}, {...}]}}
+{status: 'ok', user: {user_id: 1, camp_name: "Donner", sessions: [{session_id: 2, session_name: "Session 6", co_group_id: 3}, {...}]}}
 ```
 * 404 Not Found: No user exists with the specified user_id
 
@@ -81,6 +81,22 @@ Return:
 
 ### GET /session/[session_id]
 Return:
-* 200 OK: Returns a JSON of session information: `{status: 'ok', session: {session_id: 2, session_name: "Session 6", cogroups: [1, 5, 3, 8, ...], users: [6, 4, 25, 86, 2, 64, ...]}}`
+* 200 OK: Returns a JSON of session information: `{status: 'ok', session: {session_id: 2, session_name: "Session 6", co_groups: [1, 5, 3, 8, ...], users: [6, 4, 25, 86, 2, 64, ...]}}`
 * 404 Not Found: No session exists with the specified session_id
 
+### GET /co-group/[co_group_id]
+Return:
+* 200 OK: Returns a JSON about the co group (where 'session' is the same as GET /session/[session_id]):
+
+```
+{status: 'ok', co_group: {co_group_id: 3, co_group_users: [{user_id: 1, name: 'Blitzen'}, {user_id: 2, name: 'Donner'}]}, session: {...}
+```
+
+### GET /program/[program_id]
+Return:
+* 200 OK: Returns a JSON of the information about the program (where the rest of the attributes are filled in based on the database fields of the program and comments are):
+* 404 Not Found: No program exists with the requested program_id
+
+```
+{status: 'ok', program: {program_id: 3, co_group_id: 5, ...}}, comments: {[{user_id: 2, created_at: '10/06/1992 10:03 AM', updated_at: '10/06/1992 11:04 AM'}, {...}]}`
+```
