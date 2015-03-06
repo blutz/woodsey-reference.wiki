@@ -62,15 +62,15 @@ All of the below will return 403 Forbidden if accessed while not logged in.
 Parameters:
 * csrf_token
 
-### GET /user/[user_id]
-If permissions allow, `email` will also be returned in the JSON.
+### GET /user/[user_id]?
+If permissions allow, `email` will also be returned in the JSON. If user_id is omitted, it will assume the user_id of the current user.
 
 Return:
-* 200 OK: Returns user information: `{status: 'ok', user: {user_id: 1, camp_name: "Donner", sessions: [}}`
+* 200 OK: Returns user information: 
+```
+{status: 'ok', user: {user_id: 1, camp_name: "Donner", sessions: [{session_id: 2, session_name: "Session 6", cogroup_id: 3}, {...}]}}
+```
 * 404 Not Found: No user exists with the specified user_id
-
-### GET /user
-Responds the same as `/user/[user_id]` but assumes user_id is that of the logged-in user. This includes the `email` key.
 
 ### GET /session/[session_id]/users
 Return:
@@ -78,3 +78,9 @@ Return:
 
 Return:
 * 200 OK: User logged out.
+
+### GET /session/[session_id]
+Return:
+* 200 OK: Returns a JSON of session information: `{status: 'ok', session: {session_id: 2, session_name: "Session 6", cogroups: [1, 5, 3, 8, ...], users: [6, 4, 25, 86, 2, 64, ...]}}`
+* 404 Not Found: No session exists with the specified session_id
+
