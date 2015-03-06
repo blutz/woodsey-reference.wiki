@@ -113,6 +113,15 @@ Return:
 * 400 Bad Request: Something went wrong (same restrictions as POST /co-group)
 * 403 Forbidden: Same restrictions as POST /co-group
 
+### DELETE /co-group/[co_group_id]
+Parameters:
+* csrf_token
+
+Return:
+* 200 OK: Co group deleted
+* 400 Bad Request: co_group_id not found
+* 403 Forbidden: Besides the standard cases, you cannot delete a co group you are not a part of.
+
 ### GET /program/[program_id]
 Return:
 * 200 OK: Returns a JSON of the information about the program (where the rest of the attributes are filled in based on the database fields of the program and comments are):
@@ -121,6 +130,15 @@ Return:
 ```
 {status: 'ok', program: {program_id: 3, co_group_id: 5, ...}}, comments: {[{user_id: 2, created_at: '10/06/1992 10:03 AM', updated_at: '10/06/1992 11:04 AM'}, {...}]}`
 ```
+
+### GET /programs
+Paramters (optional filters):
+* session_ids (array)
+* co_group_ids (array)
+
+Return:
+* 200 OK: Returns a JSON of programs matching the filters *that the current user has access to* (the array may be empty)
+* 400 Bad Request: Something was wrong with the filters (e.g. a session_id wasn't found or a co_group_id wasn't found)
 
 ### POST /program
 Parameters:
